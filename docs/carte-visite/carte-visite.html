@@ -5,7 +5,6 @@
      Zone de sécurité : tout le texte reste à 5 mm minimum du trait de coupe (8 mm du bord du fichier).
      Ajouter ?guides à l'URL pour voir le trait de coupe (rouge) et la zone de sécurité (bleu). -->
 <link rel="stylesheet" href="../../assets/fonts/fonts.css">
-<link rel="stylesheet" href="../../assets/vendor/fontawesome/css/all.min.css">
 <style>
 @page { size: 91mm 61mm; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -37,8 +36,8 @@ body.guides .page::after { inset: 8mm; border: .15mm dashed #1d7fd6; }
 .verso .bar { width: 9mm; height: .5mm; background: #9F814F; margin-top: 2.4mm; }
 .verso .lines { position: absolute; left: 8mm; top: 21.6mm; }
 .verso .l { display: flex; align-items: center; font-size: 7.2pt; line-height: 1.15; font-weight: 500; color: #F3E9D8; margin-bottom: 1.55mm; white-space: nowrap; }
-.verso .l i { flex: none; width: 3.6mm; height: 3.6mm; border-radius: 50%; background: #9F814F; color: #261E16;
-  font-size: 1.75mm; display: flex; align-items: center; justify-content: center; margin-right: 2mm; }
+.verso .l .ic { flex: none; width: 3.9mm; height: 3.9mm; display: block; margin-right: 1.85mm; overflow: visible; }
+.verso .l.adr .ic { margin-top: -.5mm; } /* centré sur la 1re ligne de l'adresse */
 .verso .l.tel span { font-family: 'Barlow Condensed'; font-weight: 700; font-size: 10.5pt; letter-spacing: .04em; }
 .verso .l.web span { font-weight: 600; color: #C9B99F; }
 .verso .l.adr { align-items: flex-start; }
@@ -74,10 +73,10 @@ body.guides .page::after { inset: 8mm; border: .15mm dashed #1d7fd6; }
     <div class="bar"></div>
   </div>
   <div class="lines">
-    <div class="l tel"><i class="fa-solid fa-phone"></i><span>05 45 91 22 70</span></div>
-    <div class="l web"><i class="fa-solid fa-globe"></i><span>vprr.fr</span></div>
-    <div class="l"><i class="fa-solid fa-envelope"></i><span>villegerstephane204@gmail.com</span></div>
-    <div class="l adr"><i class="fa-solid fa-location-dot"></i><span>136 avenue de la République<br>16340 L'Isle-d'Espagnac</span></div>
+    <div class="l tel"><svg class="ic" viewBox="-1 -1 26 26" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#9F814F"/><g transform="translate(12 12) scale(.58) translate(-12 -12)" fill="#261E16"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></g></svg><span>05 45 91 22 70</span></div>
+    <div class="l web"><svg class="ic" viewBox="-1 -1 26 26" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#9F814F"/><g transform="translate(12 12) scale(.58) translate(-12 -12)" fill="#261E16"><g fill="none" stroke="#261E16" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.8" ry="9"/><path d="M3 12h18M4.6 7.5h14.8M4.6 16.5h14.8"/></g></g></svg><span>vprr.fr</span></div>
+    <div class="l"><svg class="ic" viewBox="-1 -1 26 26" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#9F814F"/><g transform="translate(12 12) scale(.58) translate(-12 -12)" fill="#261E16"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></g></svg><span>villegerstephane204@gmail.com</span></div>
+    <div class="l adr"><svg class="ic" viewBox="-1 -1 26 26" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#9F814F"/><g transform="translate(12 12) scale(.58) translate(-12 -12)" fill="#261E16"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></g></svg><span>136 avenue de la République<br>16340 L'Isle-d'Espagnac</span></div>
   </div>
   <div class="qr"><img src="qr-contact.svg" alt="QR code vers vprr.fr/contact.html"></div>
   <div class="qr-cap"><b>Devis gratuit</b><span>scannez-moi</span></div>

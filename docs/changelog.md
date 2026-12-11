@@ -8,6 +8,7 @@ est décrite dans [`seo/architecture.md`](./seo/architecture.md).
 ## 2026-12-11 — Carte de visite recto verso (print)
 
 - [`carte-visite/`](./carte-visite/) : carte 85 × 55 mm + fond perdu 3 mm, zone de sécurité 5 mm, PDF vectoriel prêt pour l'imprimeur (`carte-visite-vprr-impression.pdf`), aperçus PNG et PDF avec repères. Recto pierre + arche de pierres + logo ; verso encre avec coordonnées et QR code « Devis gratuit » vers `contact.html` (encodeur `qr.py` sans dépendance, vérifié). Rien n'est publié sur le site.
+- Icônes du verso : police Font Awesome remplacée par des SVG (rond + picto centré géométriquement) — les glyphes de la police étaient décalés vers le haut et le bas des ronds rogné.
 
 ## 2026-11-17 — Kit « demande d'avis » en fin de chantier (email + SMS)
 
