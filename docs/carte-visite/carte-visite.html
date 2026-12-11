@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Carte de visite VPRR — source d'impression</title>
+<!-- Format fini 85 x 55 mm + fond perdu 3 mm de chaque côté = 91 x 61 mm.
+     Zone de sécurité : tout le texte reste à 5 mm minimum du trait de coupe (8 mm du bord du fichier).
+     Ajouter ?guides à l'URL pour voir le trait de coupe (rouge) et la zone de sécurité (bleu). -->
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/vendor/fontawesome/css/all.min.css">
+<style>
+@page { size: 91mm 61mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { background: #fff; }
+body { font-family: 'Barlow', sans-serif; }
+.page { width: 91mm; height: 61mm; position: relative; overflow: hidden; break-after: page; }
+.page:last-child { break-after: auto; }
+.layer { position: absolute; inset: 0; width: 91mm; height: 61mm; }
+
+/* Guides (aperçu uniquement) */
+body.guides .page::after, body.guides .page::before { content: ''; position: absolute; pointer-events: none; z-index: 9; }
+body.guides .page::before { inset: 3mm; border: .15mm solid #e0245e; }
+body.guides .page::after { inset: 8mm; border: .15mm dashed #1d7fd6; }
+
+/* ---------- RECTO : pierre + arche, logo ---------- */
+.recto { background: #ECE8E1; }
+.recto .logo { position: absolute; left: 50%; top: 22.6mm; width: 45mm; transform: translateX(-50%); display: block; }
+.recto .rule { position: absolute; left: 50%; top: 44.4mm; width: 8mm; height: .5mm; margin-left: -4mm; background: #9F814F; }
+.recto .tag { position: absolute; left: 0; right: 0; top: 46.2mm; text-align: center; font-family: 'Barlow Condensed'; font-weight: 700;
+  font-size: 6.6pt; line-height: 1; letter-spacing: .2em; text-transform: uppercase; color: #673A12; }
+.recto .zone { position: absolute; left: 0; right: 0; top: 49.6mm; text-align: center; font-weight: 500;
+  font-size: 6.2pt; line-height: 1; letter-spacing: .06em; color: #5C4D41; }
+
+/* ---------- VERSO : encre ---------- */
+.verso { background: #261E16; color: #F3E9D8; }
+.verso .id { position: absolute; left: 8mm; top: 8.4mm; }
+.verso .name { font-family: 'Barlow Condensed'; font-weight: 700; font-size: 13.5pt; line-height: 1; letter-spacing: .03em; text-transform: uppercase; color: #F3E9D8; }
+.verso .role { font-weight: 600; font-size: 6.2pt; line-height: 1; letter-spacing: .2em; text-transform: uppercase; color: #C9B99F; margin-top: 1.3mm; }
+.verso .bar { width: 9mm; height: .5mm; background: #9F814F; margin-top: 2.4mm; }
+.verso .lines { position: absolute; left: 8mm; top: 21.6mm; }
+.verso .l { display: flex; align-items: center; font-size: 7.2pt; line-height: 1.15; font-weight: 500; color: #F3E9D8; margin-bottom: 1.55mm; white-space: nowrap; }
+.verso .l i { flex: none; width: 3.6mm; height: 3.6mm; border-radius: 50%; background: #9F814F; color: #261E16;
+  font-size: 1.75mm; display: flex; align-items: center; justify-content: center; margin-right: 2mm; }
+.verso .l.tel span { font-family: 'Barlow Condensed'; font-weight: 700; font-size: 10.5pt; letter-spacing: .04em; }
+.verso .l.web span { font-weight: 600; color: #C9B99F; }
+.verso .l.adr { align-items: flex-start; }
+.verso .qr { position: absolute; right: 8mm; top: 8.4mm; width: 20mm; height: 20mm; background: #fff; border-radius: 1.2mm; padding: 1.7mm; }
+.verso .qr img { width: 100%; height: 100%; display: block; }
+.verso .qr-cap { position: absolute; right: 8mm; top: 29.6mm; width: 20mm; text-align: center; }
+.verso .qr-cap b { display: block; font-family: 'Barlow Condensed'; font-weight: 700; font-size: 7.4pt; line-height: 1; letter-spacing: .1em; text-transform: uppercase; color: #F3E9D8; }
+.verso .qr-cap span { display: block; font-size: 5.6pt; line-height: 1; letter-spacing: .04em; color: #C9B99F; margin-top: .9mm; }
+.verso .foot { position: absolute; left: 8mm; right: 8mm; top: 47.6mm; border-top: .25mm solid #4A3B2C; padding-top: 1.7mm;
+  display: flex; justify-content: space-between; font-family: 'Barlow Condensed'; font-weight: 600; font-size: 6.2pt; line-height: 1;
+  letter-spacing: .12em; text-transform: uppercase; color: #C9B99F; }
+</style>
+</head>
+<body>
+
+<!-- RECTO -->
+<section class="page recto">
+  <!-- Arche en pierres (écho à la porte du logo), ton sur ton, qui déborde dans le fond perdu -->
+  <svg class="layer" viewBox="0 0 91 61" aria-hidden="true">
+    <g id="arch" fill="#E1DACE"></g>
+  </svg>
+  <img class="logo" src="../../media/VPRR-LOGO.svg" alt="VPRR">
+  <div class="rule"></div>
+  <div class="tag">Rénovation extérieure &amp; intérieure</div>
+  <div class="zone">Angoulême · Charente (16)</div>
+</section>
+
+<!-- VERSO -->
+<section class="page verso">
+  <div class="id">
+    <div class="name">Stéphane Villéger</div>
+    <div class="role">Gérant · VPRR</div>
+    <div class="bar"></div>
+  </div>
+  <div class="lines">
+    <div class="l tel"><i class="fa-solid fa-phone"></i><span>05 45 91 22 70</span></div>
+    <div class="l web"><i class="fa-solid fa-globe"></i><span>vprr.fr</span></div>
+    <div class="l"><i class="fa-solid fa-envelope"></i><span>villegerstephane204@gmail.com</span></div>
+    <div class="l adr"><i class="fa-solid fa-location-dot"></i><span>136 avenue de la République<br>16340 L'Isle-d'Espagnac</span></div>
+  </div>
+  <div class="qr"><img src="qr-contact.svg" alt="QR code vers vprr.fr/contact.html"></div>
+  <div class="qr-cap"><b>Devis gratuit</b><span>scannez-moi</span></div>
+  <div class="foot"><span>Ravalement · Façade · Toiture · Peinture · Étanchéité · Intérieur</span></div>
+</section>
+
+<script>
+if (location.search.indexOf('guides') !== -1) document.body.classList.add('guides');
+// Arche : voussoirs sur un demi-cercle + deux piédroits qui filent dans le fond perdu
+(function () {
+  var g = document.getElementById('arch'), ns = 'http://www.w3.org/2000/svg';
+  var cx = 45.5, cy = 46, ri = 31.5, ro = 38.5, n = 13, gap = 0.55, d = '';
+  for (var k = 0; k < n; k++) {
+    var a0 = Math.PI - k * Math.PI / n, a1 = Math.PI - (k + 1) * Math.PI / n;
+    var gi = gap / 2 / ri, go = gap / 2 / ro;
+    var p = function (r, a) { return (cx + r * Math.cos(a)).toFixed(3) + ' ' + (cy - r * Math.sin(a)).toFixed(3); };
+    d += 'M' + p(ro, a0 - (k ? go : 0)) + ' A' + ro + ' ' + ro + ' 0 0 1 ' + p(ro, a1 + (k < n - 1 ? go : 0)) +
+         ' L' + p(ri, a1 + (k < n - 1 ? gi : 0)) + ' A' + ri + ' ' + ri + ' 0 0 0 ' + p(ri, a0 - (k ? gi : 0)) + 'Z ';
+  }
+  [[cx - ro, cx - ri], [cx + ri, cx + ro]].forEach(function (s, side) {
+    var y = cy + gap / 2, h = [5.2, 4.6, 5.5], j = 0;
+    while (y < 62) {
+      var hh = h[(j + side) % 3], x0 = s[0], x1 = s[1];
+      d += 'M' + x0 + ' ' + y + 'H' + x1 + 'V' + (y + hh) + 'H' + x0 + 'Z ';
+      y += hh + gap; j++;
+    }
+  });
+  var path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', d);
+  g.appendChild(path);
+})();
+</script>
+</body></html>

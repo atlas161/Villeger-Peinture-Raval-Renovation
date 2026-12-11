@@ -5,6 +5,10 @@ Pour annuler une étape précise : `git revert <hash>` (chaque ligne = un commit
 sur vprr.fr avant de passer au suivant). Le détail des audits est dans les fichiers cités ; l'architecture actuelle
 est décrite dans [`seo/architecture.md`](./seo/architecture.md).
 
+## 2026-12-11 — Carte de visite recto verso (print)
+
+- [`carte-visite/`](./carte-visite/) : carte 85 × 55 mm + fond perdu 3 mm, zone de sécurité 5 mm, PDF vectoriel prêt pour l'imprimeur (`carte-visite-vprr-impression.pdf`), aperçus PNG et PDF avec repères. Recto pierre + arche de pierres + logo ; verso encre avec coordonnées et QR code « Devis gratuit » vers `contact.html` (encodeur `qr.py` sans dépendance, vérifié). Rien n'est publié sur le site.
+
 ## 2026-11-17 — Kit « demande d'avis » en fin de chantier (email + SMS)
 
 - [`avis-clients/`](./avis-clients/) : email HTML mis en page (logo, boutons Google + PagesJaunes, compatible Gmail/Outlook, testé 375 / 600 px), 3 objets, relance, 3 SMS (≤ 2 SMS chacun, sans emoji ni caractère hors GSM) et mode d'emploi pour Stéphane (modèle Gmail).
