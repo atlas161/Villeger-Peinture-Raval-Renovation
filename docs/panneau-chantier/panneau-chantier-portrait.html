@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Panneau de chantier VPRR (portrait) — source d'impression</title>
+<!-- Gabarit easyflyer « Panneau immobilier simple » 60 x 80 cm, portrait.
+     Fichier 602 x 802 mm = format fini 600 x 800 + fond perdu 1 mm de chaque côté.
+     Zone de sécurité : 5 mm à l'intérieur de la coupe (6 mm du bord du fichier).
+     Œillets : centrés à 30 mm des bords du fichier, Ø 22 mm → rien d'important dans les coins (45 mm).
+     Ajouter ?guides à l'URL pour voir coupe (rouge), sécurité (bleu) et œillets. -->
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>
+@page { size: 602mm 802mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { background: #fff; }
+body { font-family: 'Barlow', sans-serif; }
+.page { width: 602mm; height: 802mm; position: relative; overflow: hidden; background: #ECE8E1; }
+.layer { position: absolute; inset: 0; width: 602mm; height: 802mm; }
+.c { position: absolute; left: 0; right: 0; text-align: center; }
+
+/* Guides (aperçu uniquement) */
+.guide { display: none; position: absolute; pointer-events: none; z-index: 9; }
+body.guides .guide { display: block; }
+.g-cut { inset: 1mm; border: .6mm solid #e0245e; }
+.g-safe { inset: 6mm; border: .6mm dashed #1d7fd6; }
+.g-eye { width: 22mm; height: 22mm; border: .6mm solid #1d7fd6; border-radius: 50%; background: rgba(29,127,214,.15); }
+
+/* ---------- Haut : pierre ---------- */
+.kicker { top: 58mm; display: flex; justify-content: center; align-items: center; gap: 6mm;
+  font-family: 'Barlow Condensed'; font-weight: 700; font-size: 19mm; line-height: 1; letter-spacing: .16em;
+  text-transform: uppercase; color: #673A12; }
+.kicker::before, .kicker::after { content: ''; width: 18mm; height: 2.2mm; background: #9F814F; }
+.logo { position: absolute; left: 101mm; top: 96mm; width: 400mm; display: block; }
+.tag { top: 294mm; font-family: 'Barlow Condensed'; font-weight: 700;
+  font-size: 17mm; line-height: 1; letter-spacing: .1em; text-transform: uppercase; color: #261E16; }
+.services { top: 322mm; font-weight: 500; font-size: 12mm; line-height: 1.3; color: #5C4D41; }
+
+/* ---------- Bas : bande encre ---------- */
+.band { position: absolute; left: 0; right: 0; top: 600mm; bottom: 0; background: #261E16; }
+.band::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3mm; background: #9F814F; }
+.qr { position: absolute; left: 221mm; top: 460mm; width: 160mm; height: 160mm; background: #fff; border-radius: 8mm; padding: 12mm;
+  box-shadow: 0 0 0 3mm #9F814F; }
+.qr img { width: 100%; height: 100%; display: block; }
+.qr-cap { top: 634mm; font-family: 'Barlow Condensed'; font-weight: 700; font-size: 14mm; line-height: 1;
+  letter-spacing: .14em; text-transform: uppercase; color: #C9B99F; }
+.qr-cap b { color: #F3E9D8; }
+.tel { top: 664mm; display: flex; justify-content: center; align-items: center; gap: 8mm; white-space: nowrap; }
+.tel svg { width: 52mm; height: 52mm; flex: none; display: block; }
+.tel span { font-family: 'Barlow Condensed'; font-weight: 700; font-size: 76mm; line-height: .9; letter-spacing: .02em; color: #F3E9D8; }
+.web { top: 752mm; font-weight: 600; font-size: 13mm; line-height: 1; letter-spacing: .02em; color: #C9B99F; }
+.web b { color: #F3E9D8; font-weight: 600; }
+</style>
+</head>
+<body>
+<section class="page">
+  <!-- Arche en pierres ton sur ton (écho à la porte du logo), qui encadre le QR code -->
+  <svg class="layer" viewBox="0 0 602 802" aria-hidden="true"><path id="arch" fill="#E1DACE"/></svg>
+
+  <div class="c kicker">Chantier réalisé par</div>
+  <img class="logo" src="../../media/VPRR-LOGO.svg" alt="VPRR">
+  <div class="c tag">Rénovation extérieure &amp; intérieure</div>
+  <div class="c services">Ravalement · Nettoyage de façade &amp; toiture · Peinture<br>Étanchéité balcons &amp; terrasses · Isolation · Intérieur</div>
+
+  <div class="band"></div>
+  <div class="qr"><img src="qr-contact.svg" alt="QR code vers vprr.fr/contact.html"></div>
+  <div class="c qr-cap"><b>Scannez-moi</b> · devis gratuit sous 48 h</div>
+  <div class="c tel">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#9F814F"/><g transform="translate(12 12) scale(.58) translate(-12 -12)" fill="#261E16"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></g></svg>
+    <span>05 45 91 22 70</span>
+  </div>
+  <div class="c web"><b>vprr.fr</b> · L'Isle-d'Espagnac · Angoulême · Charente (16)</div>
+
+  <div class="guide g-cut"></div><div class="guide g-safe"></div>
+  <div class="guide g-eye" style="left:19mm;top:19mm"></div><div class="guide g-eye" style="left:561mm;top:19mm"></div>
+  <div class="guide g-eye" style="left:19mm;top:761mm"></div><div class="guide g-eye" style="left:561mm;top:761mm"></div>
+</section>
+
+<script>
+if (location.search.indexOf('guides') !== -1) document.body.classList.add('guides');
+// Arche : voussoirs sur un demi-cercle posé sur la bande, centrée sur le QR code
+(function () {
+  var cx = 301, cy = 600, ri = 168, ro = 214, n = 15, gap = 3.5, d = '';
+  var p = function (r, a) { return (cx + r * Math.cos(a)).toFixed(2) + ' ' + (cy - r * Math.sin(a)).toFixed(2); };
+  for (var k = 0; k < n; k++) {
+    var a0 = Math.PI - k * Math.PI / n, a1 = Math.PI - (k + 1) * Math.PI / n;
+    var gi = gap / 2 / ri, go = gap / 2 / ro;
+    d += 'M' + p(ro, a0 - (k ? go : 0)) + ' A' + ro + ' ' + ro + ' 0 0 1 ' + p(ro, a1 + (k < n - 1 ? go : 0)) +
+         ' L' + p(ri, a1 + (k < n - 1 ? gi : 0)) + ' A' + ri + ' ' + ri + ' 0 0 0 ' + p(ri, a0 - (k ? gi : 0)) + 'Z ';
+  }
+  document.getElementById('arch').setAttribute('d', d);
+})();
+</script>
+</body></html>
