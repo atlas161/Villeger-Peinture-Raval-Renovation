@@ -5,6 +5,10 @@ Pour annuler une étape précise : `git revert <hash>` (chaque ligne = un commit
 sur vprr.fr avant de passer au suivant). Le détail des audits est dans les fichiers cités ; l'architecture actuelle
 est décrite dans [`seo/architecture.md`](./seo/architecture.md).
 
+## 2026-12-13 — Panneau de chantier 80 × 60 cm (print)
+
+- [`panneau-chantier/`](./panneau-chantier/) : panneau paysage « Chantier réalisé par VPRR » sur le gabarit easyflyer « Panneau immobilier simple » (802 × 602 mm, fond perdu 1 mm, coins libres pour les œillets). Logo, services, téléphone en chiffres de 8 cm, QR code devis vers `contact.html` dans une arche de pierres. PDF vectoriel prêt pour l'imprimeur + aperçus. Rien n'est publié sur le site.
+
 ## 2026-12-11 — Carte de visite recto verso (print)
 
 - [`carte-visite/`](./carte-visite/) : carte 85 × 55 mm + fond perdu 3 mm, zone de sécurité 5 mm, PDF vectoriel prêt pour l'imprimeur (`carte-visite-vprr-impression.pdf`), aperçus PNG et PDF avec repères. Recto pierre + arche de pierres + logo ; verso encre avec coordonnées et QR code « Devis gratuit » vers `contact.html` (encodeur `qr.py` sans dépendance, vérifié). Rien n'est publié sur le site.
